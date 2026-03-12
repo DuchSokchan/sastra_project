@@ -4,12 +4,14 @@ import 'package:google_fonts/google_fonts.dart';
 class CardHomeWidget extends StatefulWidget {
   final String name;
   final String urlImage;
+  final bool? isUrlNetwork;
   final List slideRowtitle;
 
   const CardHomeWidget({
     super.key,
     required this.name,
     required this.urlImage,
+    this.isUrlNetwork = true,
     required this.slideRowtitle,
   });
 
@@ -18,8 +20,6 @@ class CardHomeWidget extends StatefulWidget {
 }
 
 class _CardHomeWidgetState extends State<CardHomeWidget> {
-  // example List of _slidertext string
-
   // List of IconData
   final List<IconData> _slidRowIcons = [
     Icons.verified,
@@ -41,9 +41,6 @@ class _CardHomeWidgetState extends State<CardHomeWidget> {
 
   // _buttomCartTitle
   final List<String> _buttomCartTitle = ['Letter', 'Grade', 'GPA'];
-
-  // profile image
-  // final String profileImage = 'assets/images/profile.jpg';
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +80,7 @@ class _CardHomeWidgetState extends State<CardHomeWidget> {
                     ),
                     Text(
                       '9th Grade',
-                      style: GoogleFonts.roboto(
+                      style: GoogleFonts.battambang(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: const Color(0xFFFFFBFB),
@@ -105,7 +102,9 @@ class _CardHomeWidgetState extends State<CardHomeWidget> {
                 borderRadius: BorderRadius.circular(20),
                 color: Color.fromARGB(255, 231, 220, 59),
                 image: DecorationImage(
-                  image: AssetImage(widget.urlImage),
+                  image: widget.isUrlNetwork == true
+                      ? NetworkImage(widget.urlImage)
+                      : AssetImage(widget.urlImage),
                   fit: BoxFit.cover,
                 ),
                 border: Border.all(
